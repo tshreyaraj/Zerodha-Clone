@@ -2,7 +2,14 @@ import {useState} from "react";
 import { Link } from "react-router-dom";
 
 const Menu = () => {
-
+  const [selectedMenu, setSelectedMenu]=useState(0);
+  const[isProfileDropdownOpen, setisProfileDropdownOpen]=useState(0);
+  const handleMenuClick=(index)=>{
+    setSelectedMenu(index);
+  }
+   const handleProfileClick=(index)=>{
+    setisProfileDropdownOpen(!isProfileDropdownOpen);
+  }
   return (
     <div className="menu-container">
       <img src="logo.png" style={{ width: "50px" }} />
@@ -28,7 +35,7 @@ const Menu = () => {
           </li>
         </ul>
         <hr />
-        <div className="profile">
+        <div className="profile" onClick={handleMenuClick}>
           <div className="avatar">ZU</div>
           <p className="username">USERID</p>
         </div>
